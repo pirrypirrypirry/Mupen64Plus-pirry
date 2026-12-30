@@ -1,0 +1,199 @@
+# GLideN64 (C89 port from parallel-n64 31858da) with the Vulkan renderer, only with HAVE_GLIDEN64=1
+VIDEODIR_GLIDEN64 := $(ROOT_DIR)/mupen64plus-video-gliden64
+VIDEODIR_PARALLEL := $(ROOT_DIR)/vkdeps
+ifeq ($(HAVE_GLIDEN64),1)
+CFLAGS   += -DHAVE_GLIDEN64 -DMUPENPLUSAPI -D__LIBRETRO__
+CXXFLAGS += -DHAVE_GLIDEN64 -DMUPENPLUSAPI -D__LIBRETRO__
+
+# The texture hash is libretro-common xxh3 (encoding_xxh3.c).
+
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/StereoJournal.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/N64.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/gDP.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/TexrectDrawer.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/FrameBufferInfo.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/ZlutTexture.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/PaletteTexture.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/NoiseTexture.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/StereoFrames.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/TextureFilterHandler.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/PostProcessor.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Config.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/CombinerKey.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/CombinerOptions.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/CombinerValues.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/Context.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/FramebufferFormats.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/GLFunctions.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/opengl_Utils.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/opengl_GLInfo.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/ColorBufferReader.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/DisplayWindowGpu.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/opengl_ColorBufferReader.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/opengl_BufferedDrawer.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/opengl_UnbufferedDrawer.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/opengl_BufferManipulationObjectFactory.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/opengl_TextureManipulationObjectFactory.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/opengl_CachedFunctions.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/opengl_ContextImpl.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/GLSL/glsl_Utils.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/GLSL/glsl_FXAA.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/GLSL/glsl_CombinerProgramImpl.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/GLSL/glsl_CombinerProgramUniformFactory.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/GLSL/glsl_ShaderStorage.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/GLSL/glsl_SpecialShadersFactory.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/OpenGLContext/GLSL/glsl_CombinerProgramBuilder.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/BufferCopy/RDRAMtoColorBuffer.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/BufferCopy/DepthBufferToRDRAM.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/BufferCopy/ColorBufferToRDRAM.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/GraphicsDrawer.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/FrameBufferTextures.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/FrameBuffer.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext/vk_ColorBufferReader.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext/vk_ContextImpl.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext/vk_cache.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/CombinerStages.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Combiner.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/CombinerTable.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/PluginAPI.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/DisplayWindow.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/DepthBuffer.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/CombinerDecode.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/TextureDecode.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/TextureSizes.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Textures.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/S2DEX_gfx.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/TextureLRU.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/VIUpdate.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/FrameBufferRdram.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/FrameBufferList.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/RdramWrite.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/RdramToColor.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/TriangleList.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/TriangleClip.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/LleTriangle.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/DrawerViewport.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/DrawerStates.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/DrawerRect.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/TexrectSpecial.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/BlendMode.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/mupenplus/Config_mupenplus.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/gSP.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/GBI.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/RSP.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/GlFaden.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/VI.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/SoftwareRender.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/DepthBufferRender/ClipPolygon.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/DepthBufferRender/DepthBufferRender.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/DepthBufferRender/TiefFaden.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/RDP.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/CRC_OPT.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/GLideN64.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F5Indi_Naboo.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F5Rogue.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/S2DEX.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/ZSort.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/ZSortBOSS.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/T3DUX.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/Turbo3D.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DEX2.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DEX2ACCLAIM.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DFLX2.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/L3D.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/L3DEX.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/L3DEX2.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DEX3.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DEX095.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DZEX2.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DPD.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DTEXA.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DGOLDEN.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/S2DEX2.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DBETA.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DAM.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DEX.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DSETA.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DDKR.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3DEX2CBFD.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/uCodes/F3D.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/convert.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/RSP_LoadMatrix.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext/vk_spirv.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext/vk_shaders.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext/vk_renderer.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext/vk_faden.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext/vk_device.c
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext/vk_upscaler.c
+ifneq ($(HAVE_PARALLEL),1)
+SOURCES_C     += $(VIDEODIR_PARALLEL)/parallel-rdp/parallel-rdp/rdp_worker.c
+SOURCES_C     += $(VIDEODIR_PARALLEL)/parallel-rdp/parallel-rdp/temporal_upscaler.c
+endif
+INCFLAGS      += -I$(VIDEODIR_PARALLEL)/parallel-rdp/vulkan-headers/include -I$(VIDEODIR_PARALLEL)/parallel-rdp/parallel-rdp -I$(CORE_DIR)/src/api -I$(VIDEODIR_GLIDEN64)/src/Graphics/VulkanContext
+
+# GLideNHQ's texture filters, its gzip files, its resampler, its quantizer,
+# its image files, its checksums, pool and buffers, and its texture caches
+# (C89)
+SOURCES_C += $(VIDEODIR_GLIDEN64)/src/GLideNHQ/TextureFilters.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TextureFilters_2xsai.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TextureFilters_hq2x.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TextureFilters_hq4x.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TxGz.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TxReSample.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TxQuantize.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TxImage.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TxUtil.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TxCache.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TxTexCache.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TxHiResCache.c \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TxFilter.c
+
+SOURCES_CXX   += \
+	$(VIDEODIR_GLIDEN64)/src/GLideNHQ/TextureFilters_xbrz.cpp
+
+# GLideNHQ's persistent filter/quantize pool (C89)
+SOURCES_C += $(VIDEODIR_GLIDEN64)/src/GLideNHQ/txpool.c
+
+ifeq ($(HAVE_NEON),1)
+	SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Neon/3DMathNeon.c \
+					 $(VIDEODIR_GLIDEN64)/src/Neon/gSPNeon.c
+else
+	SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/3DMath.c
+ifeq ($(WITH_DYNAREC),aarch64)
+	# NEON vertex transform only, 3DMathNeon stays off (its Normalize has no check for a length of zero)
+	SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/Neon/gSPNeon.c
+	COREFLAGS     += -D__NEON_OPT
+endif
+endif
+endif
+
+ifneq (,$(filter 1,$(HAVE_GLIDEN64) $(HAVE_GLN64) $(HAVE_RICE)))
+SOURCES_C     += $(VIDEODIR_GLIDEN64)/src/CombinerKeyJournal.c
+endif
+ifeq ($(HAVE_GLIDEN64),1)
+SOURCES_C += $(LIBRETRO_COMM_DIR)/encodings/encoding_xxh3.c $(LIBRETRO_COMM_DIR)/rthreads/retro_eventcount.c $(LIBRETRO_COMM_DIR)/encodings/encoding_deflate.c
+endif
+# the GLideN64 objects use their src/ as include root
+ifeq ($(HAVE_GLIDEN64),1)
+mupen64plus-video-gliden64/src/%.o ./mupen64plus-video-gliden64/src/%.o: CFLAGS += -I$(VIDEODIR_GLIDEN64)/src
+mupen64plus-video-gliden64/src/%.o ./mupen64plus-video-gliden64/src/%.o: CXXFLAGS += -I$(VIDEODIR_GLIDEN64)/src
+endif
+# upscaler extension from the libretro.h of parallel-n64, only for the Vulkan files
+ifeq ($(HAVE_GLIDEN64),1)
+mupen64plus-video-gliden64/src/Graphics/VulkanContext/%.o ./mupen64plus-video-gliden64/src/Graphics/VulkanContext/%.o: CFLAGS += -include $(ROOT_DIR)/vkdeps/libretro_upscaler_compat.h
+vkdeps/%.o ./vkdeps/%.o: CFLAGS += -include $(ROOT_DIR)/vkdeps/libretro_upscaler_compat.h
+endif
+# glue to the core, OpenGL stubs and missing parts of libretro-common
+ifeq ($(HAVE_GLIDEN64),1)
+SOURCES_C += $(ROOT_DIR)/vkdeps/vkglue.c $(ROOT_DIR)/vkdeps/vkglstubs.c $(ROOT_DIR)/Graphics/rdp_coverage.c \
+             $(LIBRETRO_COMM_DIR)/rthreads/rthreads.c $(LIBRETRO_COMM_DIR)/file/retro_dirent.c $(LIBRETRO_COMM_DIR)/encodings/encoding_crc32.c
+endif
+
+# connects the Vulkan renderer to RetroArch
+ifeq ($(HAVE_GLIDEN64),1)
+SOURCES_C += $(ROOT_DIR)/vkdeps/vkglue_vulkan.c
+endif
+# the stubs have different signatures on purpose, so keep them out of LTO
+ifeq ($(HAVE_GLIDEN64),1)
+vkdeps/vkglstubs.o ./vkdeps/vkglstubs.o vkdeps/vkglue.o ./vkdeps/vkglue.o: CFLAGS += -fno-lto
+endif

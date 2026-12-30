@@ -1,0 +1,3 @@
+SoundTouch Audio Processing Library, LGPL-2.1
+https://codeberg.org/soundtouch/soundtouch at f738b11, unmodified.
+st_bruecke.cpp is the C wrapper for the core.

@@ -1,0 +1,25 @@
+{ global:
+PluginStartup;
+PluginShutdown;
+PluginGetVersion;
+ChangeWindow;
+InitiateGFX;
+MoveScreen;
+ProcessDList;
+ProcessRDPList;
+RomClosed;
+RomOpen;
+ShowCFB;
+UpdateScreen;
+ViStatusChanged;
+ViWidthChanged;
+ReadScreen2;
+SetRenderingCallback;
+ResizeVideoOutput;
+FullSyncDelivered;
+RdpSyncClocks;
+FBRead;
+FBWrite;
+FBGetFrameBufferInfo;
+FoirSuxtyGetInterface;
+local: *; };

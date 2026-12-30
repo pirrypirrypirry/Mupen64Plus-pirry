@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/ingydotnet/git-subrepo#readme
+;
+[subrepo]
+	remote = https://github.com/beebono/mupen64plus-core-dento.git
+	branch = libretro
+	commit = 236f0127ab6dca172d81def5ccce021596080292
+	parent = 2041043bbf6d31619da946a9ded243441b539e9d
+	method = merge
+	cmdver = 0.4.9

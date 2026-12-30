@@ -1,0 +1,394 @@
+CORE_DIR           = $(ROOT_DIR)/mupen64plus-core
+LIBRETRO_COMM_DIR  = $(ROOT_DIR)/libretro-common
+AUDIO_LIBRETRO_DIR = $(ROOT_DIR)/custom/mupen64plus-core/plugin/audio_libretro
+FOIR_DIR           = $(ROOT_DIR)/mupen64plus-rdp-foir/src
+ARMLET_DIR         = $(ROOT_DIR)/mupen64plus-rsp-armlet
+ARMLET_PRSP_DIR    = $(ARMLET_DIR)/ext/parallel-rsp
+ARMLET_HLE_DIR     = $(ARMLET_DIR)/ext/mupen64plus-rsp-hle/src
+POW2_DIR           = $(ROOT_DIR)/custom/pow2
+
+MINIZIP_DIR        = $(CORE_DIR)/subprojects/minizip
+LIBPNG_DIR         = $(ROOT_DIR)/custom/dependencies/libpng
+XXHASH_DIR         = $(ROOT_DIR)/xxHash
+ZLIB_DIR           = $(ROOT_DIR)/custom/dependencies/libzlib
+
+DYNAREC_USED := 0
+
+INCFLAGS += \
+	-I$(ROOT_DIR)/custom \
+	-I$(ROOT_DIR)/custom/mupen64plus-core \
+	-I$(CORE_DIR)/src \
+	-I$(CORE_DIR)/src/api \
+	-I$(AUDIO_LIBRETRO_DIR) \
+	-I$(LIBRETRO_COMM_DIR)/include \
+	-I$(LIBRETRO_DIR)
+
+MINIZIP_INCFLAGS = -I$(MINIZIP_DIR)
+LIBPNG_INCFLAGS  = -I$(LIBPNG_DIR)
+XXHASH_INCFLAGS  = -I$(XXHASH_DIR)
+ZLIB_INCFLAGS    = -I$(ZLIB_DIR)
+
+
+SOURCES_C = \
+	$(CORE_DIR)/src/asm_defines/asm_defines.c \
+	$(CORE_DIR)/src/api/callbacks.c \
+	$(ROOT_DIR)/custom/mupen64plus-core/api/config.c \
+	$(CORE_DIR)/src/api/common.c \
+	$(CORE_DIR)/src/api/debugger.c \
+	$(CORE_DIR)/src/api/frontend.c \
+	$(CORE_DIR)/src/backends/plugins_compat/audio_plugin_compat.c \
+	$(CORE_DIR)/src/backends/api/video_capture_backend.c \
+	$(CORE_DIR)/src/backends/plugins_compat/input_plugin_compat.c \
+	$(CORE_DIR)/src/backends/clock_ctime_plus_delta.c \
+	$(CORE_DIR)/src/backends/dummy_video_capture.c \
+	$(CORE_DIR)/src/backends/file_storage.c \
+	$(CORE_DIR)/src/device/cart/cart.c \
+	$(CORE_DIR)/src/device/cart/af_rtc.c \
+	$(CORE_DIR)/src/device/cart/cart_rom.c \
+	$(CORE_DIR)/src/device/cart/eeprom.c \
+	$(CORE_DIR)/src/device/cart/flashram.c \
+	$(CORE_DIR)/src/device/cart/is_viewer.c \
+	$(CORE_DIR)/src/device/cart/sram.c \
+	$(CORE_DIR)/src/device/controllers/game_controller.c \
+	$(CORE_DIR)/src/device/controllers/vru_controller.c \
+	$(CORE_DIR)/src/device/controllers/paks/biopak.c \
+	$(CORE_DIR)/src/device/controllers/paks/mempak.c \
+	$(CORE_DIR)/src/device/controllers/paks/rumblepak.c \
+	$(CORE_DIR)/src/device/controllers/paks/transferpak.c \
+	$(CORE_DIR)/src/device/dd/dd_controller.c \
+	$(CORE_DIR)/src/device/dd/disk.c \
+	$(CORE_DIR)/src/device/device.c \
+	$(CORE_DIR)/src/device/gb/gb_cart.c \
+	$(CORE_DIR)/src/device/gb/mbc3_rtc.c \
+	$(CORE_DIR)/src/device/gb/m64282fp.c \
+	$(CORE_DIR)/src/device/memory/memory.c \
+	$(CORE_DIR)/src/device/pif/bootrom_hle.c \
+	$(CORE_DIR)/src/device/pif/cic.c \
+	$(CORE_DIR)/src/device/pif/n64_cic_nus_6105.c \
+	$(CORE_DIR)/src/device/pif/pif.c \
+	$(CORE_DIR)/src/device/r4300/cached_interp.c \
+	$(CORE_DIR)/src/device/r4300/cp0.c \
+	$(CORE_DIR)/src/device/r4300/cp1.c \
+	$(CORE_DIR)/src/device/r4300/cp2.c \
+	$(CORE_DIR)/src/device/r4300/idec.c \
+	$(CORE_DIR)/src/device/r4300/interrupt.c \
+	$(CORE_DIR)/src/device/r4300/pure_interp.c \
+	$(CORE_DIR)/src/device/r4300/r4300_core.c \
+	$(CORE_DIR)/src/device/r4300/tlb.c \
+	$(CORE_DIR)/src/device/rcp/ai/ai_controller.c \
+	$(CORE_DIR)/src/device/rcp/mi/mi_controller.c \
+	$(CORE_DIR)/src/device/rcp/pi/pi_controller.c \
+	$(CORE_DIR)/src/device/rcp/rdp/fb.c \
+	$(CORE_DIR)/src/device/rcp/rdp/rdp_core.c \
+	$(CORE_DIR)/src/device/rcp/ri/ri_controller.c \
+	$(CORE_DIR)/src/device/rcp/rsp/rsp_core.c \
+	$(CORE_DIR)/src/device/rcp/si/si_controller.c \
+	$(CORE_DIR)/src/device/rcp/vi/vi_controller.c \
+	$(CORE_DIR)/src/device/rdram/rdram.c \
+	$(CORE_DIR)/src/main/main.c \
+	$(CORE_DIR)/src/main/util.c \
+	$(CORE_DIR)/src/main/cheat.c \
+	$(CORE_DIR)/src/main/rom.c \
+	$(CORE_DIR)/src/main/savestates.c \
+	$(CORE_DIR)/src/plugin/plugin.c \
+	$(CORE_DIR)/src/plugin/dummy_audio.c \
+	$(CORE_DIR)/src/plugin/dummy_input.c
+	#$(CORE_DIR)/src/main/netplay.c
+
+MINIZIP_SOURCES_C = \
+	$(MINIZIP_DIR)/zip.c \
+	$(MINIZIP_DIR)/unzip.c \
+	$(MINIZIP_DIR)/ioapi.c
+
+LIBPNG_SOURCES_C = \
+	$(LIBPNG_DIR)/png.c \
+	$(LIBPNG_DIR)/pngerror.c \
+	$(LIBPNG_DIR)/pngget.c \
+	$(LIBPNG_DIR)/pngmem.c \
+	$(LIBPNG_DIR)/pngpread.c \
+	$(LIBPNG_DIR)/pngread.c \
+	$(LIBPNG_DIR)/pngrio.c \
+	$(LIBPNG_DIR)/pngrtran.c \
+	$(LIBPNG_DIR)/pngrutil.c \
+	$(LIBPNG_DIR)/pngset.c \
+	$(LIBPNG_DIR)/pngtrans.c \
+	$(LIBPNG_DIR)/pngwio.c \
+	$(LIBPNG_DIR)/pngwrite.c \
+	$(LIBPNG_DIR)/pngwtran.c \
+	$(LIBPNG_DIR)/pngwutil.c
+
+ZLIB_SOURCES_C = \
+	$(ZLIB_DIR)/adler32.c \
+	$(ZLIB_DIR)/compress.c \
+	$(ZLIB_DIR)/crc32.c \
+	$(ZLIB_DIR)/deflate.c \
+	$(ZLIB_DIR)/gzclose.c \
+	$(ZLIB_DIR)/gzlib.c \
+	$(ZLIB_DIR)/gzread.c \
+	$(ZLIB_DIR)/gzwrite.c \
+	$(ZLIB_DIR)/infback.c \
+	$(ZLIB_DIR)/inffast.c \
+	$(ZLIB_DIR)/inflate.c \
+	$(ZLIB_DIR)/inftrees.c \
+	$(ZLIB_DIR)/trees.c \
+	$(ZLIB_DIR)/uncompr.c \
+	$(ZLIB_DIR)/zutil.c
+
+AWK_DEST_DIR    := $(CORE_DIR)/src/asm_defines
+ASM_DEFINES_OBJ := $(AWK_DEST_DIR)/asm_defines.o
+
+# MD5 lib
+SOURCES_C += \
+	$(CORE_DIR)/subprojects/md5/md5.c
+COREFLAGS += -I$(CORE_DIR)/subprojects/md5
+
+# libpng
+ifeq ($(SYSTEM_LIBPNG), 1)
+	CFLAGS += $(shell pkg-config --cflags libpng)
+	LDFLAGS += $(shell pkg-config --libs libpng)
+else
+	INCFLAGS += $(LIBPNG_INCFLAGS)
+	SOURCES_C += $(LIBPNG_SOURCES_C)
+endif
+
+# Minizip
+ifeq ($(SYSTEM_MINIZIP), 1)
+	CFLAGS += $(shell pkg-config --cflags minizip)
+	LDFLAGS += $(shell pkg-config --libs minizip)
+else
+	INCFLAGS += $(MINIZIP_INCFLAGS)
+	SOURCES_C += $(MINIZIP_SOURCES_C)
+endif
+
+# xxHash
+ifeq ($(SYSTEM_XXHASH), 1)
+	CFLAGS += $(shell pkg-config --cflags libxxhash)
+	LDFLAGS += $(shell pkg-config --libs libxxhash)
+else
+	INCFLAGS += $(XXHASH_INCFLAGS)
+endif
+
+# zlib
+ifeq ($(SYSTEM_ZLIB), 1)
+	CFLAGS += $(shell pkg-config --cflags zlib)
+	LDFLAGS += $(shell pkg-config --libs zlib)
+else
+	INCFLAGS += $(ZLIB_INCFLAGS)
+	SOURCES_C += $(ZLIB_SOURCES_C)
+endif
+
+### DYNAREC ###
+ifdef WITH_DYNAREC
+ifeq ($(WITH_DYNAREC), arm)
+	DYNAREC_USED = 1
+	DYNAFLAGS += -DNEW_DYNAREC=3
+	SOURCES_C += \
+		$(CORE_DIR)/src/device/r4300/new_dynarec/new_dynarec.c \
+		$(CORE_DIR)/src/device/r4300/new_dynarec/arm/arm_cpu_features.c
+	SOURCES_ASM += \
+		$(CORE_DIR)/src/device/r4300/new_dynarec/arm/linkage_arm.S
+endif
+ifeq ($(WITH_DYNAREC), aarch64)
+	DYNAREC_USED = 1
+	DYNAFLAGS += -DNEW_DYNAREC=4
+	SOURCES_C += \
+		$(CORE_DIR)/src/device/r4300/new_dynarec/new_dynarec.c
+	SOURCES_ASM += \
+		$(CORE_DIR)/src/device/r4300/new_dynarec/arm64/linkage_arm64.S
+endif
+ifeq ($(WITH_DYNAREC), x86)
+	COREFLAGS += -DARCH_MIN_SSE2 -msse -msse2
+	DYNAREC_USED = 1
+	DYNAFLAGS += -DNEW_DYNAREC=1
+	SOURCES_C += \
+		$(CORE_DIR)/src/device/r4300/new_dynarec/new_dynarec.c
+	SOURCES_NASM += \
+		$(CORE_DIR)/src/device/r4300/new_dynarec/x86/linkage_x86.asm
+endif
+ifeq ($(WITH_DYNAREC), $(filter $(WITH_DYNAREC), x86_64 x64))
+	COREFLAGS += -DARCH_MIN_SSE2 -msse -msse2
+	DYNAREC_USED = 1
+	DYNAFLAGS += -DNEW_DYNAREC=2
+	SOURCES_C += \
+		$(CORE_DIR)/src/device/r4300/new_dynarec/new_dynarec.c
+	SOURCES_NASM += \
+		$(CORE_DIR)/src/device/r4300/new_dynarec/x64/linkage_x64.asm
+endif
+ifeq ($(DYNAREC_USED),0)
+else
+	DYNAFLAGS += -DDYNAREC -I$(AWK_DEST_DIR)/
+endif
+endif
+
+# Libretro
+SOURCES_C += $(LIBRETRO_DIR)/libretro.c \
+	$(LIBRETRO_COMM_DIR)/memmap/memalign.c \
+	$(ROOT_DIR)/custom/mupen64plus-core/plugin/emulate_game_controller_via_libretro.c \
+	$(LIBRETRO_COMM_DIR)/audio/resampler/drivers/sinc_resampler.c \
+	$(LIBRETRO_COMM_DIR)/audio/resampler/drivers/nearest_resampler.c \
+	$(LIBRETRO_COMM_DIR)/audio/resampler/audio_resampler.c \
+	$(AUDIO_LIBRETRO_DIR)/audio_backend_libretro.c \
+	$(LIBRETRO_COMM_DIR)/file/config_file.c \
+	$(LIBRETRO_COMM_DIR)/file/config_file_userdata.c \
+	$(LIBRETRO_COMM_DIR)/file/file_path.c \
+	$(LIBRETRO_COMM_DIR)/file/file_path_io.c \
+	$(LIBRETRO_COMM_DIR)/time/rtime.c \
+	$(LIBRETRO_COMM_DIR)/compat/compat_strl.c \
+	$(LIBRETRO_COMM_DIR)/compat/compat_posix_string.c \
+	$(LIBRETRO_COMM_DIR)/compat/compat_strcasestr.c \
+	$(LIBRETRO_COMM_DIR)/audio/conversion/float_to_s16.c \
+	$(LIBRETRO_COMM_DIR)/audio/conversion/s16_to_float.c \
+	$(LIBRETRO_COMM_DIR)/features/features_cpu.c \
+	$(LIBRETRO_COMM_DIR)/lists/string_list.c \
+	$(LIBRETRO_COMM_DIR)/encodings/encoding_utf.c \
+	$(LIBRETRO_COMM_DIR)/string/stdstring.c \
+	$(LIBRETRO_COMM_DIR)/vfs/vfs_implementation.c \
+	$(LIBRETRO_COMM_DIR)/streams/file_stream.c \
+	$(LIBRETRO_COMM_DIR)/compat/fopen_utf8.c \
+	$(ROOT_DIR)/custom/mupen64plus-core/api/vidext_libretro.c
+
+SOURCES_C += $(LIBRETRO_COMM_DIR)/libco/libco.c
+
+ifeq ($(HAVE_NEON),1)
+	SOURCES_ASM += $(LIBRETRO_COMM_DIR)/audio/conversion/float_to_s16_neon.S \
+						$(LIBRETRO_COMM_DIR)/audio/conversion/s16_to_float_neon.S \
+						$(LIBRETRO_COMM_DIR)/audio/resampler/drivers/sinc_resampler_neon.S
+endif
+
+### pow2 plugins: foir (video) and arMLEt (RSP) ###
+# Both are built from their unmodified sources, as in the mupen64plus-pow2
+# bundle: their plugin API gets the foir_ / armlet_ prefixes of
+# custom/pow2/rename-*.h, and their dlsym() lookups of the core API are
+# resolved by custom/pow2/pow2_host.c. They get the flags of their own
+# builds instead of the core's: in particular no -ffast-math, since foir is
+# bit-exact and arMLEt's native paths are held to its JIT's output.
+SOURCES_C += $(POW2_DIR)/pow2_host.c
+
+POW2_CPUOPTS = $(filter-out -ffast-math -funsafe-math-optimizations,$(CPUOPTS) $(PLATCFLAGS)) $(fpic) $(CPUFLAGS)
+POW2_API_INC = -I$(CORE_DIR)/src/api
+
+# foir
+FOIR_SOURCES_C = \
+	$(FOIR_DIR)/config.c \
+	$(FOIR_DIR)/log.c \
+	$(FOIR_DIR)/parser.c \
+	$(FOIR_DIR)/setup.c \
+	$(FOIR_DIR)/raster.c \
+	$(FOIR_DIR)/mt.c \
+	$(FOIR_DIR)/stats.c \
+	$(FOIR_DIR)/overdraw.c \
+	$(FOIR_DIR)/tmem.c \
+	$(FOIR_DIR)/kernels_scalar.c \
+	$(FOIR_DIR)/kernels_tex.c \
+	$(FOIR_DIR)/kernels_neon.c \
+	$(FOIR_DIR)/spec.c \
+	$(FOIR_DIR)/vi.c \
+	$(FOIR_DIR)/vi_filter.c \
+	$(FOIR_DIR)/plugin.c \
+	$(FOIR_DIR)/capture.c \
+	$(FOIR_DIR)/framelog.c \
+	$(POW2_DIR)/pow2_video.c
+
+FOIR_CFLAGS = -std=gnu11 -fwrapv -fno-strict-aliasing $(POW2_API_INC) \
+	-include $(POW2_DIR)/rename-foir.h -Ddlsym=pow2_dlsym
+
+# foir's NEON kernels and specialised variants are aarch64 only
+ifeq ($(WITH_DYNAREC), aarch64)
+	FOIR_SOURCES_C += \
+		$(FOIR_DIR)/kneon_comb.c \
+		$(FOIR_DIR)/kneon_blend.c \
+		$(FOIR_DIR)/kneon_mem.c \
+		$(FOIR_DIR)/kneon_tex.c
+	FOIR_CFLAGS += -DFOIR_NEON=1
+endif
+
+SOURCES_C += $(FOIR_SOURCES_C)
+$(FOIR_SOURCES_C:.c=.o): CFLAGS = $(POW2_CPUOPTS) $(FOIR_CFLAGS)
+
+# arMLEt, with its rsp-hle and parallel-rsp (GNU Lightning JIT)
+ARMLET_SOURCES_C = \
+	$(ARMLET_DIR)/src/plugin.c \
+	$(ARMLET_DIR)/src/config.c \
+	$(ARMLET_DIR)/src/hle_glue.c \
+	$(ARMLET_DIR)/src/dispatch.c \
+	$(ARMLET_DIR)/src/ustats.c \
+	$(ARMLET_DIR)/src/gfx_ucode.c \
+	$(ARMLET_DIR)/src/log.c \
+	$(ARMLET_DIR)/src/rdp_defer.c \
+	$(ARMLET_DIR)/src/ucode_live.c \
+	$(wildcard $(ARMLET_DIR)/src/hle/*.c) \
+	$(wildcard $(ARMLET_DIR)/src/native/*.c)
+
+ARMLET_HLE_SOURCES_C = \
+	$(ARMLET_HLE_DIR)/alist.c \
+	$(ARMLET_HLE_DIR)/alist_audio.c \
+	$(ARMLET_HLE_DIR)/alist_naudio.c \
+	$(ARMLET_HLE_DIR)/alist_nead.c \
+	$(ARMLET_HLE_DIR)/audio.c \
+	$(ARMLET_HLE_DIR)/cicx105.c \
+	$(ARMLET_HLE_DIR)/hle.c \
+	$(ARMLET_HLE_DIR)/hvqm.c \
+	$(ARMLET_HLE_DIR)/jpeg.c \
+	$(ARMLET_HLE_DIR)/memory.c \
+	$(ARMLET_HLE_DIR)/mp3.c \
+	$(ARMLET_HLE_DIR)/musyx.c \
+	$(ARMLET_HLE_DIR)/re2.c
+
+ARMLET_LIGHTNING_SOURCES_C = \
+	$(ARMLET_PRSP_DIR)/lightning/lib/jit_disasm.c \
+	$(ARMLET_PRSP_DIR)/lightning/lib/jit_memory.c \
+	$(ARMLET_PRSP_DIR)/lightning/lib/jit_names.c \
+	$(ARMLET_PRSP_DIR)/lightning/lib/jit_note.c \
+	$(ARMLET_PRSP_DIR)/lightning/lib/jit_print.c \
+	$(ARMLET_PRSP_DIR)/lightning/lib/jit_size.c \
+	$(ARMLET_PRSP_DIR)/lightning/lib/lightning.c
+
+ARMLET_SOURCES_CXX = \
+	$(wildcard $(ARMLET_DIR)/src/hle/*.cpp) \
+	$(wildcard $(ARMLET_DIR)/src/native/*.cpp) \
+	$(ARMLET_PRSP_DIR)/rsp/vfunctions.cpp \
+	$(ARMLET_PRSP_DIR)/rsp_jit.cpp \
+	$(ARMLET_PRSP_DIR)/jit_allocator.cpp \
+	$(ARMLET_PRSP_DIR)/rsp_disasm.cpp \
+	$(ARMLET_PRSP_DIR)/rsp/ls.cpp \
+	$(ARMLET_PRSP_DIR)/rsp/reciprocal.cpp \
+	$(ARMLET_PRSP_DIR)/rsp/cp0.cpp \
+	$(ARMLET_PRSP_DIR)/rsp/cp2.cpp \
+	$(ARMLET_PRSP_DIR)/shadow.cpp \
+	$(ARMLET_PRSP_DIR)/rsp/vu_inline.cpp \
+	$(ARMLET_PRSP_DIR)/arch/simd/rsp/rsp_core.cpp \
+	$(ARMLET_PRSP_DIR)/parallel.cpp
+
+ARMLET_DEFINES  = -DARMLET_NATIVE -DARMLET_RDP_DEFER -DHAVE_MMAP=1
+ARMLET_LIGHTNING_INC = -I$(ARMLET_PRSP_DIR)/lightning/include
+# rsp-hle's memory.h / common.h / audio.h are only on the C side, as in arMLEt's CMake build
+ARMLET_CFLAGS   = -std=gnu11 $(ARMLET_DEFINES) $(POW2_API_INC) -I$(ARMLET_DIR)/src -I$(ARMLET_HLE_DIR) \
+	-I$(ARMLET_PRSP_DIR) $(ARMLET_LIGHTNING_INC) -include $(POW2_DIR)/rename-armlet.h -Ddlsym=pow2_dlsym
+ARMLET_CXXFLAGS = -std=gnu++14 -ffast-math -fvisibility-inlines-hidden $(ARMLET_DEFINES) \
+	-DPARALLEL_INTEGRATION -DM64P_PLUGIN_API -DPARALLEL_RSP_LIGHTNING -DPRSP_RDP_DEFER -DPRSP_NATIVE \
+	$(POW2_API_INC) -I$(ARMLET_DIR)/src -I$(ARMLET_PRSP_DIR) -I$(ARMLET_PRSP_DIR)/arch/simd/rsp \
+	$(ARMLET_LIGHTNING_INC) -include $(POW2_DIR)/rename-armlet.h
+
+SOURCES_C   += $(ARMLET_SOURCES_C) $(ARMLET_HLE_SOURCES_C) $(ARMLET_LIGHTNING_SOURCES_C)
+SOURCES_CXX += $(ARMLET_SOURCES_CXX)
+# SoundTouch (LGPL-2.1), time stretching for the audio
+ST_DIR = $(ROOT_DIR)/custom/soundtouch
+ST_SOURCES_CXX = $(wildcard $(ST_DIR)/src/*.cpp) $(ST_DIR)/st_bruecke.cpp
+SOURCES_CXX += $(ST_SOURCES_CXX)
+$(ST_SOURCES_CXX:.cpp=.o): CXXFLAGS += -DSOUNDTOUCH_INTEGER_SAMPLES -I$(ST_DIR)/include -I$(ST_DIR)/src
+$(ARMLET_SOURCES_C:.c=.o): CFLAGS = $(POW2_CPUOPTS) $(ARMLET_CFLAGS)
+$(ARMLET_HLE_SOURCES_C:.c=.o): CFLAGS = $(POW2_CPUOPTS) $(ARMLET_CFLAGS) -ffast-math
+$(ARMLET_LIGHTNING_SOURCES_C:.c=.o): CFLAGS = $(POW2_CPUOPTS) -std=gnu11 -DHAVE_MMAP=1 $(ARMLET_LIGHTNING_INC)
+$(ARMLET_SOURCES_CXX:.cpp=.o): CXXFLAGS = $(POW2_CPUOPTS) $(ARMLET_CXXFLAGS)
+
+# vu_inline.cpp holds the VU op bodies the aarch64 JIT copies into its code:
+# they must leave every register the JIT keeps live alone, and stay out of LTO
+ifeq ($(WITH_DYNAREC), aarch64)
+$(ARMLET_PRSP_DIR)/rsp/vu_inline.o: CXXFLAGS += -fno-lto -ffixed-x9 -ffixed-x10 -ffixed-x11 -ffixed-x12 -ffixed-x13 \
+	-ffixed-x14 -ffixed-x15 -ffixed-x18 -ffixed-x20 -ffixed-x21 -ffixed-x22 -ffixed-x23 -ffixed-x24 -ffixed-x25 \
+	-ffixed-x26 -ffixed-x27 -ffixed-x28
+endif
+
+# GLideN64 with the Vulkan renderer
+HAVE_GLIDEN64 ?= 0
+include $(ROOT_DIR)/Makefile.gliden64

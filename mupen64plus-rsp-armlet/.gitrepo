@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/ingydotnet/git-subrepo#readme
+;
+[subrepo]
+	remote = https://github.com/beebono/mupen64plus-rsp-armlet.git
+	branch = devel
+	commit = b6fbbc4a2e4be5c97df2e0fb74de6b3ab1210bdd
+	parent = 142dc6d9d188f7f25848f541a5138b93cfc48da5
+	method = merge
+	cmdver = 0.4.9
